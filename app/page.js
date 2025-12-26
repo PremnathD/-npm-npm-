@@ -1668,36 +1668,36 @@ export default function SwapKaroApp() {
                 </div>
                 
                 <div className="flex flex-wrap gap-2">
-                  <Select value={categoryFilter} onValueChange={(v) => { setCategoryFilter(v); fetchItems({ category: v }); }}>
+                  <Select value={categoryFilter || 'all'} onValueChange={(v) => { const val = v === 'all' ? '' : v; setCategoryFilter(val); fetchItems({ category: val }); }}>
                     <SelectTrigger className="w-[140px]">
                       <SelectValue placeholder="Category" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Categories</SelectItem>
+                      <SelectItem value="all">All Categories</SelectItem>
                       {categories.map((cat) => (
                         <SelectItem key={cat.id} value={cat.id}>{cat.icon} {cat.name}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                   
-                  <Select value={stateFilter} onValueChange={(v) => { setStateFilter(v); fetchItems({ state: v }); }}>
+                  <Select value={stateFilter || 'all'} onValueChange={(v) => { const val = v === 'all' ? '' : v; setStateFilter(val); fetchItems({ state: val }); }}>
                     <SelectTrigger className="w-[140px]">
                       <SelectValue placeholder="State" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All States</SelectItem>
+                      <SelectItem value="all">All States</SelectItem>
                       {indianStates.map((state) => (
                         <SelectItem key={state} value={state}>{state}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                   
-                  <Select value={conditionFilter} onValueChange={(v) => { setConditionFilter(v); fetchItems({ condition: v }); }}>
+                  <Select value={conditionFilter || 'all'} onValueChange={(v) => { const val = v === 'all' ? '' : v; setConditionFilter(val); fetchItems({ condition: val }); }}>
                     <SelectTrigger className="w-[140px]">
                       <SelectValue placeholder="Condition" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Conditions</SelectItem>
+                      <SelectItem value="all">All Conditions</SelectItem>
                       {conditions.map((cond) => (
                         <SelectItem key={cond.id} value={cond.id}>{cond.name}</SelectItem>
                       ))}
