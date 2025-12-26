@@ -386,6 +386,24 @@ export async function POST(request, { params }) {
         return errorResponse('All fields are required');
       }
 
+      // Placeholder images based on category
+      const placeholderImages = {
+        electronics: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&h=300&fit=crop',
+        fashion: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=300&fit=crop',
+        home: 'https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=400&h=300&fit=crop',
+        books: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=300&fit=crop',
+        sports: 'https://images.unsplash.com/photo-1461896836934-59a10b8d2000?w=400&h=300&fit=crop',
+        vehicles: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
+        toys: 'https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=400&h=300&fit=crop',
+        music: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&h=300&fit=crop',
+        art: 'https://images.unsplash.com/photo-1513519245088-0e12902e35a2?w=400&h=300&fit=crop',
+        pets: 'https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=400&h=300&fit=crop',
+        baby: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=400&h=300&fit=crop',
+        other: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop',
+      };
+
+      const itemImages = images?.length > 0 ? images : [placeholderImages[category] || placeholderImages.other];
+
       const items = await getCollection('items');
       const itemId = uuidv4();
       const newItem = {
@@ -398,7 +416,7 @@ export async function POST(request, { params }) {
         city,
         state,
         tags: tags || [],
-        images: images || [],
+        images: itemImages,
         status: 'active',
         views: 0,
         createdAt: new Date(),
