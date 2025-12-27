@@ -666,6 +666,81 @@ export async function POST(request, { params }) {
       return jsonResponse({ message: 'User blocked' });
     }
 
+    // Create review
+    if (pathString === 'reviews') {
+      const auth = await authenticateRequest(request);
+      if (!auth) return errorResponse('Unauthorized', 401);
+
+      const { userId, rating, comment } = body;
+      if (!userId || !rating || !comment) {
+        return errorResponse('User ID, rating, and comment are required');
+      }
+
+      if (userId === auth.userId) {
+        return errorResponse('Cannot review yourself');
+      }
+
+      // Check if there's a completed swap between users
+      const swaps = await getCollection('swaps');
+      const completedSwap = await swaps.findOne({
+        $or: [
+          { requesterId: auth.userId, ownerId: userId, status: 'completed' },
+          { requesterId: userId, ownerId: auth.userId, status: 'completed' }
+        ]
+      });
+
+      if (!completedSwap) {
+        return errorResponse('You can only review users after completing a swap with them');
+      }
+
+      // Check if already reviewed
+      const reviews = await getCollection('reviews');
+      const existingReview = await reviews.findOne({
+        reviewerId: auth.userId,
+        revieweeId: userId
+      });
+
+      if (existingReview) {
+        return errorResponse('You have already reviewed this user');
+      }
+
+      // Get swap item name for context
+      const items = await getCollection('items');
+      const swapItemId = completedSwap.requesterId === auth.userId 
+        ? completedSwap.requesterItemId 
+        : completedSwap.ownerItemId;
+      const swapItem = await items.findOne({ id: swapItemId });
+
+      const reviewId = uuidv4();
+      const newReview = {
+        id: reviewId,
+        reviewerId: auth.userId,
+        revieweeId: userId,
+        swapId: completedSwap.id,
+        swapItem: swapItem?.title || 'Unknown Item',
+        rating: Math.min(5, Math.max(1, parseInt(rating))),
+        comment,
+        createdAt: new Date()
+      };
+
+      await reviews.insertOne(newReview);
+
+      // Create notification for the reviewed user
+      const notifications = await getCollection('notifications');
+      await notifications.insertOne({
+        id: uuidv4(),
+        userId: userId,
+        type: 'new_review',
+        title: 'New Review',
+        message: `Someone left you a ${rating}-star review!`,
+        reviewId,
+        read: false,
+        createdAt: new Date()
+      });
+
+      return jsonResponse(newReview, 201);
+    }
+
     // Mark notifications as read
     if (pathString === 'notifications/read') {
       const auth = await authenticateRequest(request);
