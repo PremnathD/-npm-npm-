@@ -344,3 +344,37 @@ test_plan:
 agent_communication:
   - agent: "main"
     message: "Completed comprehensive UI update with all 19 features. Post Item button fixed. Swap valuation system implemented. Ready for user testing."
+
+# Image Upload Feature - Added 2024-12-27
+
+## Backend:
+  - task: "Image Upload API"
+    implemented: true
+    working: true
+    file: "/app/app/api/upload/route.js"
+    status: "Verified via curl - uploads files to /public/uploads/"
+
+## Frontend:
+  - task: "ImageUploader Component"
+    implemented: true
+    working: true
+    file: "/app/app/page.js"
+    status: "Screenshot verified - drag/drop, click upload, preview, remove, reorder"
+
+  - task: "ImageGallery Component"
+    implemented: true
+    working: true
+    file: "/app/app/page.js"
+    status: "Item detail modal uses gallery with zoom and navigation"
+
+## Features:
+- Drag & drop upload
+- Click to browse
+- Preview thumbnails with Cover badge
+- Remove individual images
+- Reorder images (left/right)
+- 6 image maximum
+- 5MB file size limit
+- JPG/PNG/WebP formats only
+- Fullscreen zoom view
+- Image counter and navigation arrows
