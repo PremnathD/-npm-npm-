@@ -215,7 +215,8 @@ function ImageUploader({ images, setImages, maxImages = 6 }) {
             <CheckCircle className="h-8 w-8 text-green-500" />
             <p className="text-sm text-muted-foreground">Maximum {maxImages} photos added</p>
           </div>
-        ) : (\n          <div className="flex flex-col items-center gap-2">
+        ) : (
+          <div className="flex flex-col items-center gap-2">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-100 to-teal-100 flex items-center justify-center">
               <ImagePlus className="h-6 w-6 text-orange-600" />
             </div>
