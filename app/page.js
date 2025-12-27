@@ -771,6 +771,7 @@ function AuthModal({ isOpen, onClose, onSuccess }) {
 
 function CreateItemModal({ isOpen, onClose, onSuccess, currentUser }) {
   const [loading, setLoading] = useState(false);
+  const [images, setImages] = useState([]);
   const [formData, setFormData] = useState({
     title: '', description: '', category: '', condition: '', city: '', state: '',
     tags: '', offerType: 'swap', cashAmount: '', estimatedValue: ''
@@ -791,10 +792,16 @@ function CreateItemModal({ isOpen, onClose, onSuccess, currentUser }) {
       return;
     }
     
+    // Warn if no images but allow submission
+    if (images.length === 0) {
+      toast('No photos added. Your listing will use a placeholder image.', { icon: '📷' });
+    }
+    
     setLoading(true);
     try {
       const itemData = {
         ...formData,
+        images: images.length > 0 ? images : [], // Will use placeholder if empty
         tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean),
         cashAmount: formData.offerType === 'swap_cash' ? parseInt(formData.cashAmount) || 0 : null,
         estimatedValue: formData.estimatedValue ? parseInt(formData.estimatedValue) : null,
@@ -805,6 +812,7 @@ function CreateItemModal({ isOpen, onClose, onSuccess, currentUser }) {
       onSuccess(newItem);
       onClose();
       setFormData({ title: '', description: '', category: '', condition: '', city: '', state: '', tags: '', offerType: 'swap', cashAmount: '', estimatedValue: '' });
+      setImages([]);
     } catch (error) {
       toast.error(error.message);
     } finally {
@@ -823,6 +831,11 @@ function CreateItemModal({ isOpen, onClose, onSuccess, currentUser }) {
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+          {/* Image Upload Section */}
+          <ImageUploader images={images} setImages={setImages} maxImages={6} />
+          
+          <Separator />
+          
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-2 md:col-span-2">
               <Label htmlFor="title">Item Title *</Label>
