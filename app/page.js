@@ -22,7 +22,8 @@ import {
   CheckCircle, XCircle, Send, Loader2, Trash2, Edit, Star, Users,
   FileText, BarChart3, Ban, ArrowLeftRight, Sparkles, Share2, Copy,
   IndianRupee, TrendingUp, Award, Globe, ChevronLeft, Zap, ThumbsUp,
-  ThumbsDown, Flag, AlertCircle, ExternalLink
+  ThumbsDown, Flag, AlertCircle, ExternalLink, Camera, ImagePlus, 
+  Upload, ZoomIn, ChevronLeftIcon, ChevronRightIcon
 } from 'lucide-react';
 import { languages, getTranslation, quickReplies, reviewTags, badges as badgeData, disputeTypes, getShareLinks, formatResponseTime, formatExpiry } from '@/lib/translations';
 
