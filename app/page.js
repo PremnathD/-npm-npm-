@@ -217,7 +217,7 @@ function ImageUploader({ images, setImages, maxImages = 6 }) {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-2">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-100 to-teal-100 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center">
               <ImagePlus className="h-6 w-6 text-orange-600" />
             </div>
             <p className="font-medium text-sm">Upload Photos</p>
@@ -525,7 +525,7 @@ function ItemCard({ item, onView, onWishlist, isWishlisted, currentUser }) {
           className="h-48 w-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
         {item.isFeatured && (
-          <Badge className="absolute top-3 left-3 bg-gradient-to-r from-orange-500 to-yellow-500 text-white border-0">
+          <Badge className="absolute top-3 left-3 bg-gradient-to-r from-violet-500 to-purple-500 text-white border-0">
             ⭐ Featured
           </Badge>
         )}
@@ -626,10 +626,10 @@ function Navbar({ currentUser, onLogin, onLogout, onNavigate, unreadCount, unrea
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => onNavigate('home')}>
-            <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-teal-500 rounded-xl flex items-center justify-center">
+            <div className="w-10 h-10 bg-gradient-to-br from-violet-600 to-purple-600 rounded-xl flex items-center justify-center">
               <ArrowLeftRight className="h-6 w-6 text-white" />
             </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-orange-500 to-teal-500 bg-clip-text text-transparent">SwapKaro</span>
+            <span className="text-xl font-bold bg-gradient-to-r from-violet-600 to-purple-500 bg-clip-text text-transparent">SwapKaro</span>
           </div>
           
           <div className="hidden md:flex items-center gap-4">
@@ -664,7 +664,7 @@ function Navbar({ currentUser, onLogin, onLogout, onNavigate, unreadCount, unrea
                 <Button className="btn-primary hidden md:flex" onClick={() => onNavigate('create')}>
                   <Plus className="h-4 w-4 mr-2" />Post Item
                 </Button>
-                <Avatar className="cursor-pointer border-2 border-orange-200" onClick={() => onNavigate('profile')}>
+                <Avatar className="cursor-pointer border-2 border-violet-200" onClick={() => onNavigate('profile')}>
                   <AvatarImage src={currentUser.profileImage} />
                   <AvatarFallback className="bg-orange-100 text-orange-600 font-semibold">
                     {currentUser.name?.charAt(0)?.toUpperCase() || 'U'}
@@ -930,7 +930,7 @@ function CreateItemModal({ isOpen, onClose, onSuccess, currentUser }) {
           </div>
           
           {estimatedSwapValue && (
-            <div className="p-4 bg-gradient-to-r from-orange-50 to-teal-50 rounded-lg border border-orange-200">
+            <div className="p-4 bg-gradient-to-r from-violet-50 to-purple-50 rounded-lg border border-violet-200">
               <p className="text-sm font-medium flex items-center gap-2">
                 <TrendingUp className="h-4 w-4 text-green-600" />
                 Estimated Swap Value: ₹{estimatedSwapValue.min.toLocaleString('en-IN')} – ₹{estimatedSwapValue.max.toLocaleString('en-IN')}
@@ -1019,7 +1019,7 @@ function ItemDetailModal({ isOpen, onClose, item, currentUser, onSwapPropose, on
           <div>
             <div className="flex items-start justify-between">
               <div>
-                {item.isFeatured && <Badge className="mb-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white border-0">⭐ Featured</Badge>}
+                {item.isFeatured && <Badge className="mb-2 bg-gradient-to-r from-violet-500 to-purple-500 text-white border-0">⭐ Featured</Badge>}
                 <h2 className="text-2xl font-bold">{item.title}</h2>
               </div>
             </div>
@@ -1041,7 +1041,7 @@ function ItemDetailModal({ isOpen, onClose, item, currentUser, onSwapPropose, on
               <span className="flex items-center gap-1"><Heart className="h-4 w-4" /> {item.saveCount || 0} saves</span>
             </div>
             
-            <div className="mt-4 p-3 bg-gradient-to-r from-orange-50 to-teal-50 rounded-lg">
+            <div className="mt-4 p-3 bg-gradient-to-r from-violet-50 to-purple-50 rounded-lg">
               <p className="text-sm font-medium flex items-center gap-2">
                 <TrendingUp className="h-4 w-4 text-green-600" />
                 Estimated Swap Value: ₹{swapValue.min.toLocaleString('en-IN')} – ₹{swapValue.max.toLocaleString('en-IN')}
@@ -1350,7 +1350,7 @@ function HeroSection({ onBrowse, onLogin, isLoggedIn }) {
           <Badge className="mb-6 px-4 py-2 text-sm bg-gradient-to-r from-teal-500 to-teal-600 text-white border-0">🇮🇳 India's First P2P Swap Platform</Badge>
           <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
             Swap What You Have,<br />
-            <span className="bg-gradient-to-r from-orange-500 to-teal-500 bg-clip-text text-transparent">Get What You Need</span>
+            <span className="bg-gradient-to-r from-violet-600 to-purple-500 bg-clip-text text-transparent">Get What You Need</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Exchange items you don't need for things you want. No money involved - just pure barter. Safe, easy, and totally free!
@@ -1382,7 +1382,7 @@ function CategorySection({ onCategoryClick }) {
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Browse by Category</h2>
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
           {categories.map(cat => (
-            <button key={cat.id} onClick={() => onCategoryClick(cat.id)} className="flex flex-col items-center p-4 rounded-xl hover:bg-gradient-to-br hover:from-orange-50 hover:to-teal-50 transition-all border hover:border-orange-200 hover:shadow-md">
+            <button key={cat.id} onClick={() => onCategoryClick(cat.id)} className="flex flex-col items-center p-4 rounded-xl hover:bg-gradient-to-br hover:from-orange-50 hover:to-teal-50 transition-all border hover:border-violet-200 hover:shadow-md">
               <span className="text-3xl mb-2">{cat.icon}</span>
               <span className="text-sm font-medium text-center">{cat.name}</span>
             </button>
@@ -1400,7 +1400,7 @@ function Footer() {
         <div className="grid md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-teal-500 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-violet-600 to-purple-600 rounded-xl flex items-center justify-center">
                 <ArrowLeftRight className="h-6 w-6 text-white" />
               </div>
               <span className="text-xl font-bold">SwapKaro</span>
@@ -1956,9 +1956,9 @@ export default function SwapKaroApp() {
               {notifications.length > 0 ? (
                 <div className="space-y-3">
                   {notifications.map((notif) => (
-                    <Card key={notif.id} className={`p-4 ${!notif.read ? 'bg-orange-50 border-orange-200' : ''}`}>
+                    <Card key={notif.id} className={`p-4 ${!notif.read ? 'bg-orange-50 border-violet-200' : ''}`}>
                       <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-100 to-teal-100 flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center">
                           {notif.type === 'swap_request' ? <RefreshCw className="h-5 w-5 text-orange-600" /> :
                            notif.type === 'view_milestone' ? <Eye className="h-5 w-5 text-teal-600" /> :
                            notif.type === 'new_badge' ? <Award className="h-5 w-5 text-yellow-600" /> :
@@ -2021,7 +2021,7 @@ export default function SwapKaroApp() {
                     {analytics.badges.map(badgeId => {
                       const badge = badgeData[badgeId];
                       return badge ? (
-                        <div key={badgeId} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-50 to-teal-50 rounded-full border">
+                        <div key={badgeId} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-violet-50 to-purple-50 rounded-full border">
                           <span className="text-2xl">{badge.icon}</span>
                           <span className="font-medium">{badge.name}</span>
                         </div>
@@ -2040,7 +2040,7 @@ export default function SwapKaroApp() {
             <div className="container mx-auto px-4 max-w-4xl">
               <Card className="p-6">
                 <div className="flex flex-col md:flex-row items-center gap-6 mb-6">
-                  <Avatar className="w-24 h-24 border-4 border-orange-200">
+                  <Avatar className="w-24 h-24 border-4 border-violet-200">
                     <AvatarImage src={currentUser?.profileImage} />
                     <AvatarFallback className="bg-orange-100 text-orange-600 text-3xl">{currentUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
                   </Avatar>
