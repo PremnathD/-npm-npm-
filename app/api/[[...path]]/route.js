@@ -131,7 +131,7 @@ export async function GET(request, { params }) {
       // Get reviewer details
       const users = await getCollection('users');
       const enrichedReviews = await Promise.all(userReviews.map(async (review) => {
-        const reviewer = await users.findOne({ id: review visitorId }, { projection: { password: 0, email: 0, phone: 0 } });
+        const reviewer = await users.findOne({ id: review.reviewerId }, { projection: { password: 0, email: 0, phone: 0 } });
         return { ...review, reviewer };
       }));
       
