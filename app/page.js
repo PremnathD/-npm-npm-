@@ -780,20 +780,21 @@ function ItemDetailModal({ item, isOpen, onClose, currentUser, onSwapRequest, us
             )}
             
             {item.owner && (
-              <div className="flex items-center gap-3 p-3 bg-muted rounded-lg">
+              <a href={`/user/${item.owner.id}`} className="flex items-center gap-3 p-3 bg-muted rounded-lg hover:bg-muted/80 transition-colors cursor-pointer">
                 <Avatar>
                   <AvatarImage src={item.owner.profileImage} />
                   <AvatarFallback className="bg-primary/10 text-primary">
                     {item.owner.name?.charAt(0)?.toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
-                <div>
-                  <p className="font-medium">{item.owner.name}</p>
+                <div className="flex-1">
+                  <p className="font-medium hover:text-primary transition-colors">{item.owner.name}</p>
                   <p className="text-sm text-muted-foreground">
                     {item.owner.city}, {item.owner.state}
                   </p>
                 </div>
-              </div>
+                <ChevronRight className="h-5 w-5 text-muted-foreground" />
+              </a>
             )}
           </div>
         </div>
