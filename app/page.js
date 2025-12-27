@@ -95,6 +95,308 @@ const placeholderImages = {
   default: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop',
 };
 
+// Image Upload Component
+function ImageUploader({ images, setImages, maxImages = 6 }) {
+  const [uploading, setUploading] = useState(false);
+  const [dragOver, setDragOver] = useState(false);
+  const fileInputRef = useCallback((node) => node, []);
+  
+  const handleFileSelect = async (files) => {
+    if (!files || files.length === 0) return;
+    
+    const remainingSlots = maxImages - images.length;
+    if (remainingSlots <= 0) {
+      toast.error(`Maximum ${maxImages} images allowed`);
+      return;
+    }
+    
+    const filesToUpload = Array.from(files).slice(0, remainingSlots);
+    
+    // Validate files
+    const validFiles = filesToUpload.filter(file => {
+      if (!['image/jpeg', 'image/png', 'image/webp', 'image/jpg'].includes(file.type)) {
+        toast.error(`${file.name}: Invalid file type. Use JPG, PNG, or WebP`);
+        return false;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error(`${file.name}: File too large (max 5MB)`);
+        return false;
+      }
+      return true;
+    });
+    
+    if (validFiles.length === 0) return;
+    
+    setUploading(true);
+    
+    try {
+      const formData = new FormData();
+      validFiles.forEach(file => formData.append('images', file));
+      
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      
+      const data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.error || 'Upload failed');
+      }
+      
+      setImages([...images, ...data.urls]);
+      toast.success(`${data.urls.length} image(s) uploaded!`);
+    } catch (error) {
+      toast.error(error.message || 'Upload failed — please try again');
+    } finally {
+      setUploading(false);
+    }
+  };
+  
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setDragOver(false);
+    handleFileSelect(e.dataTransfer.files);
+  };
+  
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setDragOver(true);
+  };
+  
+  const handleDragLeave = () => setDragOver(false);
+  
+  const removeImage = (index) => {
+    setImages(images.filter((_, i) => i !== index));
+  };
+  
+  const moveImage = (fromIndex, toIndex) => {
+    if (toIndex < 0 || toIndex >= images.length) return;
+    const newImages = [...images];
+    const [moved] = newImages.splice(fromIndex, 1);
+    newImages.splice(toIndex, 0, moved);
+    setImages(newImages);
+  };
+  
+  return (
+    <div className="space-y-3">
+      <Label className="flex items-center gap-2">
+        <Camera className="h-4 w-4" /> Photos of Your Item
+      </Label>
+      <p className="text-xs text-muted-foreground">Clear photos help others understand your item and increases swap success.</p>
+      
+      {/* Upload Area */}
+      <div
+        className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors cursor-pointer ${
+          dragOver ? 'border-orange-500 bg-orange-50' : 'border-gray-300 hover:border-orange-400 hover:bg-orange-50/50'
+        }`}
+        onDrop={handleDrop}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onClick={() => document.getElementById('image-upload-input')?.click()}
+      >
+        <input
+          id="image-upload-input"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          className="hidden"
+          onChange={(e) => handleFileSelect(e.target.files)}
+          disabled={uploading || images.length >= maxImages}
+        />
+        
+        {uploading ? (
+          <div className="flex flex-col items-center gap-2">
+            <Loader2 className="h-8 w-8 animate-spin text-orange-500" />
+            <p className="text-sm text-muted-foreground">Uploading...</p>
+          </div>
+        ) : images.length >= maxImages ? (
+          <div className="flex flex-col items-center gap-2">
+            <CheckCircle className="h-8 w-8 text-green-500" />
+            <p className="text-sm text-muted-foreground">Maximum {maxImages} photos added</p>
+          </div>
+        ) : (\n          <div className="flex flex-col items-center gap-2">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-100 to-teal-100 flex items-center justify-center">
+              <ImagePlus className="h-6 w-6 text-orange-600" />
+            </div>
+            <p className="font-medium text-sm">Upload Photos</p>
+            <p className="text-xs text-muted-foreground">
+              Drag & drop or click to browse • JPG, PNG, WebP • Max 5MB each
+            </p>
+            <p className="text-xs text-orange-600">{images.length}/{maxImages} photos added</p>
+          </div>
+        )}
+      </div>
+      
+      {/* Image Previews */}
+      {images.length > 0 ? (
+        <div className="grid grid-cols-3 gap-3">
+          {images.map((url, index) => (
+            <div key={index} className="relative group aspect-square rounded-lg overflow-hidden border bg-gray-100">
+              <img src={url} alt={`Upload ${index + 1}`} className="w-full h-full object-cover" />
+              
+              {/* Cover badge for first image */}
+              {index === 0 && (
+                <div className="absolute top-1 left-1 bg-orange-500 text-white text-[10px] px-1.5 py-0.5 rounded font-medium">
+                  Cover
+                </div>
+              )}
+              
+              {/* Action buttons */}
+              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
+                {index > 0 && (
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); moveImage(index, index - 1); }}
+                    className="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center hover:bg-white"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); removeImage(index); }}
+                  className="w-7 h-7 rounded-full bg-red-500 text-white flex items-center justify-center hover:bg-red-600"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+                {index < images.length - 1 && (
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); moveImage(index, index + 1); }}
+                    className="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center hover:bg-white"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-4 text-sm text-muted-foreground">
+          No photos yet — add a few to help your listing stand out ✨
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Image Gallery Component for Item Detail
+function ImageGallery({ images, category }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [fullscreen, setFullscreen] = useState(false);
+  
+  const allImages = images?.length > 0 ? images : [placeholderImages[category] || placeholderImages.default];
+  
+  const goNext = () => setCurrentIndex((prev) => (prev + 1) % allImages.length);
+  const goPrev = () => setCurrentIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
+  
+  return (
+    <div className="space-y-3">
+      {/* Main Image */}
+      <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-gray-100 group">
+        <img
+          src={allImages[currentIndex]}
+          alt="Item"
+          className="w-full h-full object-cover cursor-pointer"
+          onClick={() => setFullscreen(true)}
+        />
+        
+        {/* Navigation arrows */}
+        {allImages.length > 1 && (
+          <>
+            <button
+              onClick={(e) => { e.stopPropagation(); goPrev(); }}
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              onClick={(e) => { e.stopPropagation(); goNext(); }}
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </>
+        )}
+        
+        {/* Zoom hint */}
+        <div className="absolute bottom-2 right-2 bg-black/50 text-white text-xs px-2 py-1 rounded flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <ZoomIn className="h-3 w-3" /> Click to zoom
+        </div>
+        
+        {/* Image counter */}
+        {allImages.length > 1 && (
+          <div className="absolute bottom-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded">
+            {currentIndex + 1} / {allImages.length}
+          </div>
+        )}
+      </div>
+      
+      {/* Thumbnail strip */}
+      {allImages.length > 1 && (
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {allImages.map((img, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`flex-shrink-0 w-16 h-16 rounded-md overflow-hidden border-2 transition-colors ${
+                currentIndex === index ? 'border-orange-500' : 'border-transparent hover:border-orange-300'
+              }`}
+            >
+              <img src={img} alt={`Thumbnail ${index + 1}`} className="w-full h-full object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+      
+      {/* Fullscreen Modal */}
+      {fullscreen && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center"
+          onClick={() => setFullscreen(false)}
+        >
+          <button
+            className="absolute top-4 right-4 text-white hover:text-gray-300"
+            onClick={() => setFullscreen(false)}
+          >
+            <X className="h-8 w-8" />
+          </button>
+          
+          {allImages.length > 1 && (
+            <>
+              <button
+                onClick={(e) => { e.stopPropagation(); goPrev(); }}
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30"
+              >
+                <ChevronLeft className="h-8 w-8 text-white" />
+              </button>
+              <button
+                onClick={(e) => { e.stopPropagation(); goNext(); }}
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30"
+              >
+                <ChevronRight className="h-8 w-8 text-white" />
+              </button>
+            </>
+          )}
+          
+          <img
+            src={allImages[currentIndex]}
+            alt="Fullscreen"
+            className="max-w-[90vw] max-h-[90vh] object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+          
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm">
+            {currentIndex + 1} / {allImages.length}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Valuation Helper
 function calculateSwapValue(category, condition, userEstimate = null) {
   const cat = categories.find(c => c.id === category) || categories[categories.length - 1];
