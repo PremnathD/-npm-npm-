@@ -968,7 +968,6 @@ function ItemDetailModal({ isOpen, onClose, item, currentUser, onSwapPropose, on
   
   if (!item) return null;
   
-  const imageUrl = item.images?.[0] || placeholderImages[item.category] || placeholderImages.default;
   const categoryInfo = categories.find(c => c.id === item.category);
   const conditionInfo = conditions.find(c => c.id === item.condition);
   const swapValue = calculateSwapValue(item.category, item.condition, item.estimatedValue);
@@ -1004,7 +1003,7 @@ function ItemDetailModal({ isOpen, onClose, item, currentUser, onSwapPropose, on
       <DialogContent className="sm:max-w-3xl max-h-[90vh] overflow-y-auto">
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <img src={imageUrl} alt={item.title} className="w-full h-64 object-cover rounded-lg" />
+            <ImageGallery images={item.images} category={item.category} />
             <div className="flex gap-2 mt-4">
               <Button variant="outline" size="sm" onClick={() => onShare(item)} className="flex-1">
                 <Share2 className="h-4 w-4 mr-2" /> Share
