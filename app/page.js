@@ -661,7 +661,7 @@ function Navbar({ currentUser, onLogin, onLogout, onNavigate, unreadCount, unrea
                 <Button variant="ghost" size="icon" onClick={() => onNavigate('wishlist')}>
                   <Heart className="h-5 w-5" />
                 </Button>
-                <Button className="bg-gradient-to-r from-orange-500 to-teal-500 text-white hidden md:flex" onClick={() => onNavigate('create')}>
+                <Button className="btn-primary hidden md:flex" onClick={() => onNavigate('create')}>
                   <Plus className="h-4 w-4 mr-2" />Post Item
                 </Button>
                 <Avatar className="cursor-pointer border-2 border-orange-200" onClick={() => onNavigate('profile')}>
@@ -672,7 +672,7 @@ function Navbar({ currentUser, onLogin, onLogout, onNavigate, unreadCount, unrea
                 </Avatar>
               </>
             ) : (
-              <Button className="bg-gradient-to-r from-orange-500 to-teal-500 text-white" onClick={onLogin}>
+              <Button className="btn-primary" onClick={onLogin}>
                 Login / Sign Up
               </Button>
             )}
@@ -696,7 +696,7 @@ function Navbar({ currentUser, onLogin, onLogout, onNavigate, unreadCount, unrea
                   <Button variant="ghost" className="justify-start" onClick={() => { onNavigate('analytics'); setMobileMenuOpen(false); }}><BarChart3 className="h-4 w-4 mr-2" /> Analytics</Button>
                   <Button variant="ghost" className="justify-start" onClick={() => { onNavigate('profile'); setMobileMenuOpen(false); }}><User className="h-4 w-4 mr-2" /> Profile</Button>
                   <Separator className="my-2" />
-                  <Button className="bg-gradient-to-r from-orange-500 to-teal-500 text-white justify-start" onClick={() => { onNavigate('create'); setMobileMenuOpen(false); }}><Plus className="h-4 w-4 mr-2" /> Post Item</Button>
+                  <Button className="btn-primary justify-start" onClick={() => { onNavigate('create'); setMobileMenuOpen(false); }}><Plus className="h-4 w-4 mr-2" /> Post Item</Button>
                   <Button variant="ghost" className="justify-start text-red-500" onClick={() => { onLogout(); setMobileMenuOpen(false); }}><LogOut className="h-4 w-4 mr-2" /> Logout</Button>
                 </>
               )}
@@ -754,7 +754,7 @@ function AuthModal({ isOpen, onClose, onSuccess }) {
             <Label htmlFor="password">Password</Label>
             <Input id="password" type="password" placeholder="••••••••" value={formData.password} onChange={(e) => setFormData({ ...formData, password: e.target.value })} required minLength={6} />
           </div>
-          <Button type="submit" className="w-full bg-gradient-to-r from-orange-500 to-teal-500 text-white" disabled={loading}>
+          <Button type="submit" className="w-full btn-primary" disabled={loading}>
             {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
             {isLogin ? 'Login' : 'Create Account'}
           </Button>
@@ -941,7 +941,7 @@ function CreateItemModal({ isOpen, onClose, onSuccess, currentUser }) {
           
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-            <Button type="submit" className="bg-gradient-to-r from-orange-500 to-teal-500 text-white" disabled={loading}>
+            <Button type="submit" className="btn-primary" disabled={loading}>
               {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Plus className="h-4 w-4 mr-2" />}
               Post Item
             </Button>
@@ -1114,7 +1114,7 @@ function ItemDetailModal({ isOpen, onClose, item, currentUser, onSwapPropose, on
                 <Textarea placeholder="Hi! I'd love to swap..." value={message} onChange={(e) => setMessage(e.target.value)} rows={2} />
               </div>
               
-              <Button className="w-full bg-gradient-to-r from-orange-500 to-teal-500 text-white" onClick={handlePropose} disabled={loading || !selectedMyItem}>
+              <Button className="w-full btn-primary" onClick={handlePropose} disabled={loading || !selectedMyItem}>
                 {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <ArrowLeftRight className="h-4 w-4 mr-2" />}
                 Send Swap Request
               </Button>
@@ -1125,7 +1125,7 @@ function ItemDetailModal({ isOpen, onClose, item, currentUser, onSwapPropose, on
         {!currentUser && (
           <div className="mt-6 pt-6 border-t text-center">
             <p className="text-muted-foreground mb-3">Login to propose a swap</p>
-            <Button className="bg-gradient-to-r from-orange-500 to-teal-500 text-white" onClick={onClose}>Login to Continue</Button>
+            <Button className="btn-primary" onClick={onClose}>Login to Continue</Button>
           </div>
         )}
       </DialogContent>
@@ -1195,7 +1195,7 @@ function ReviewModal({ isOpen, onClose, swap, onSubmit }) {
         
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button className="bg-gradient-to-r from-orange-500 to-teal-500 text-white" onClick={handleSubmit} disabled={loading}>
+          <Button className="btn-primary" onClick={handleSubmit} disabled={loading}>
             {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
             Submit Review
           </Button>
@@ -1305,7 +1305,7 @@ function ChatWindow({ otherUser, messages, onSend, onBack, loading }) {
               const isOwn = msg.senderId !== otherUser.id;
               return (
                 <div key={msg.id} className={`flex ${isOwn ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[80%] px-4 py-2 rounded-2xl ${isOwn ? 'bg-gradient-to-r from-orange-500 to-teal-500 text-white rounded-br-md' : 'bg-gray-100 rounded-bl-md'}`}>
+                  <div className={`max-w-[80%] px-4 py-2 rounded-2xl ${isOwn ? 'btn-primary rounded-br-md' : 'bg-gray-100 rounded-bl-md'}`}>
                     {msg.safetyWarnings?.length > 0 && (
                       <div className="text-xs mb-1 flex items-center gap-1 opacity-75"><AlertTriangle className="h-3 w-3" /> Safety warning</div>
                     )}
@@ -1333,7 +1333,7 @@ function ChatWindow({ otherUser, messages, onSend, onBack, loading }) {
         </div>
         <div className="flex gap-2">
           <Input placeholder="Type a message..." value={newMessage} onChange={(e) => setNewMessage(e.target.value)} onKeyPress={(e) => e.key === 'Enter' && handleSend()} className="flex-1" />
-          <Button className="bg-gradient-to-r from-orange-500 to-teal-500 text-white" onClick={handleSend} disabled={sending || !newMessage.trim()}>
+          <Button className="btn-primary" onClick={handleSend} disabled={sending || !newMessage.trim()}>
             {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           </Button>
         </div>
@@ -1356,7 +1356,7 @@ function HeroSection({ onBrowse, onLogin, isLoggedIn }) {
             Exchange items you don't need for things you want. No money involved - just pure barter. Safe, easy, and totally free!
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-gradient-to-r from-orange-500 to-teal-500 text-white text-lg px-8" onClick={onBrowse}>
+            <Button size="lg" className="btn-primary text-lg px-8" onClick={onBrowse}>
               <Search className="h-5 w-5 mr-2" /> Start Browsing
             </Button>
             {!isLoggedIn && (
@@ -1720,7 +1720,7 @@ export default function SwapKaroApp() {
                     <Package className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
                     <h3 className="text-lg font-medium">No items yet</h3>
                     <p className="text-muted-foreground mb-4">Be the first to post an item!</p>
-                    <Button className="bg-gradient-to-r from-orange-500 to-teal-500 text-white" onClick={() => handleNavigate('create')}>
+                    <Button className="btn-primary" onClick={() => handleNavigate('create')}>
                       <Plus className="h-4 w-4 mr-2" /> Post First Item
                     </Button>
                   </div>
@@ -1737,7 +1737,7 @@ export default function SwapKaroApp() {
               <div className="flex flex-col md:flex-row gap-4 mb-8">
                 <div className="flex-1 flex gap-2">
                   <Input placeholder="Search items..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} onKeyPress={(e) => e.key === 'Enter' && handleSearch()} className="flex-1" />
-                  <Button className="bg-gradient-to-r from-orange-500 to-teal-500 text-white" onClick={handleSearch}><Search className="h-4 w-4" /></Button>
+                  <Button className="btn-primary" onClick={handleSearch}><Search className="h-4 w-4" /></Button>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Select value={categoryFilter || 'all'} onValueChange={(v) => { setCategoryFilter(v === 'all' ? '' : v); fetchItems({ category: v === 'all' ? '' : v }); }}>
@@ -1779,7 +1779,7 @@ export default function SwapKaroApp() {
             <div className="container mx-auto px-4">
               <div className="flex items-center justify-between mb-8">
                 <h2 className="text-2xl font-bold">My Items</h2>
-                <Button className="bg-gradient-to-r from-orange-500 to-teal-500 text-white" onClick={() => setCreateItemModalOpen(true)}>
+                <Button className="btn-primary" onClick={() => setCreateItemModalOpen(true)}>
                   <Plus className="h-4 w-4 mr-2" /> Post New Item
                 </Button>
               </div>
@@ -1794,7 +1794,7 @@ export default function SwapKaroApp() {
                   <Package className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
                   <h3 className="text-lg font-medium">No items listed</h3>
                   <p className="text-muted-foreground mb-4">Post your first item to start swapping!</p>
-                  <Button className="bg-gradient-to-r from-orange-500 to-teal-500 text-white" onClick={() => setCreateItemModalOpen(true)}>
+                  <Button className="btn-primary" onClick={() => setCreateItemModalOpen(true)}>
                     <Plus className="h-4 w-4 mr-2" /> Post Item
                   </Button>
                 </div>
@@ -1843,7 +1843,7 @@ export default function SwapKaroApp() {
                           <div className="flex flex-wrap gap-2">
                             {swap.status === 'pending' && !isRequester && (
                               <>
-                                <Button size="sm" className="bg-gradient-to-r from-orange-500 to-teal-500 text-white" onClick={() => handleUpdateSwap(swap.id, 'accepted', true)}>
+                                <Button size="sm" className="btn-primary" onClick={() => handleUpdateSwap(swap.id, 'accepted', true)}>
                                   <CheckCircle className="h-4 w-4 mr-1" /> Accept & Chat
                                 </Button>
                                 <Button size="sm" variant="outline" onClick={() => handleUpdateSwap(swap.id, 'rejected')}>
