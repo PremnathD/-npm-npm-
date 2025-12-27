@@ -188,7 +188,7 @@ function ImageUploader({ images, setImages, maxImages = 6 }) {
       {/* Upload Area */}
       <div
         className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors cursor-pointer ${
-          dragOver ? 'border-orange-500 bg-orange-50' : 'border-gray-300 hover:border-orange-400 hover:bg-orange-50/50'
+          dragOver ? 'border-violet-500 bg-violet-50' : 'border-gray-300 hover:border-violet-400 hover:bg-violet-50/50'
         }`}
         onDrop={handleDrop}
         onDragOver={handleDragOver}
@@ -207,7 +207,7 @@ function ImageUploader({ images, setImages, maxImages = 6 }) {
         
         {uploading ? (
           <div className="flex flex-col items-center gap-2">
-            <Loader2 className="h-8 w-8 animate-spin text-orange-500" />
+            <Loader2 className="h-8 w-8 animate-spin text-violet-500" />
             <p className="text-sm text-muted-foreground">Uploading...</p>
           </div>
         ) : images.length >= maxImages ? (
@@ -218,13 +218,13 @@ function ImageUploader({ images, setImages, maxImages = 6 }) {
         ) : (
           <div className="flex flex-col items-center gap-2">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center">
-              <ImagePlus className="h-6 w-6 text-orange-600" />
+              <ImagePlus className="h-6 w-6 text-violet-600" />
             </div>
             <p className="font-medium text-sm">Upload Photos</p>
             <p className="text-xs text-muted-foreground">
               Drag & drop or click to browse • JPG, PNG, WebP • Max 5MB each
             </p>
-            <p className="text-xs text-orange-600">{images.length}/{maxImages} photos added</p>
+            <p className="text-xs text-violet-600">{images.length}/{maxImages} photos added</p>
           </div>
         )}
       </div>
@@ -238,7 +238,7 @@ function ImageUploader({ images, setImages, maxImages = 6 }) {
               
               {/* Cover badge for first image */}
               {index === 0 && (
-                <div className="absolute top-1 left-1 bg-orange-500 text-white text-[10px] px-1.5 py-0.5 rounded font-medium">
+                <div className="absolute top-1 left-1 bg-violet-500 text-white text-[10px] px-1.5 py-0.5 rounded font-medium">
                   Cover
                 </div>
               )}
@@ -343,7 +343,7 @@ function ImageGallery({ images, category }) {
               key={index}
               onClick={() => setCurrentIndex(index)}
               className={`flex-shrink-0 w-16 h-16 rounded-md overflow-hidden border-2 transition-colors ${
-                currentIndex === index ? 'border-orange-500' : 'border-transparent hover:border-orange-300'
+                currentIndex === index ? 'border-orange-500' : 'border-transparent hover:border-violet-300'
               }`}
             >
               <img src={img} alt={`Thumbnail ${index + 1}`} className="w-full h-full object-cover" />
@@ -439,7 +439,7 @@ function getMatchQuality(item1Value, item2Value) {
   if (percentDiff <= 0.25) return { quality: 'close', label: '⚖️ Close Match', color: 'text-blue-600' };
   if (percentDiff <= 0.5) {
     const topUp = Math.round(diff / 100) * 100;
-    return { quality: 'topup', label: `💬 Suggested Top-Up: ₹${topUp.toLocaleString('en-IN')}`, color: 'text-orange-600', topUp };
+    return { quality: 'topup', label: `💬 Suggested Top-Up: ₹${topUp.toLocaleString('en-IN')}`, color: 'text-violet-600', topUp };
   }
   return { quality: 'low', label: '⚠️ Value Mismatch', color: 'text-red-600' };
 }
@@ -666,7 +666,7 @@ function Navbar({ currentUser, onLogin, onLogout, onNavigate, unreadCount, unrea
                 </Button>
                 <Avatar className="cursor-pointer border-2 border-violet-200" onClick={() => onNavigate('profile')}>
                   <AvatarImage src={currentUser.profileImage} />
-                  <AvatarFallback className="bg-orange-100 text-orange-600 font-semibold">
+                  <AvatarFallback className="bg-orange-100 text-violet-600 font-semibold">
                     {currentUser.name?.charAt(0)?.toUpperCase() || 'U'}
                   </AvatarFallback>
                 </Avatar>
@@ -1288,7 +1288,7 @@ function ChatWindow({ otherUser, messages, onSend, onBack, loading }) {
         <Button variant="ghost" size="icon" onClick={onBack}><ChevronLeft className="h-5 w-5" /></Button>
         <Avatar>
           <AvatarImage src={otherUser?.profileImage} />
-          <AvatarFallback className="bg-orange-100 text-orange-600">{otherUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
+          <AvatarFallback className="bg-orange-100 text-violet-600">{otherUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
         </Avatar>
         <div>
           <p className="font-medium">{otherUser?.name}</p>
@@ -1298,7 +1298,7 @@ function ChatWindow({ otherUser, messages, onSend, onBack, loading }) {
       
       <ScrollArea className="flex-1 p-4">
         {loading ? (
-          <div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-orange-500" /></div>
+          <div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-violet-500" /></div>
         ) : messages?.length ? (
           <div className="space-y-3">
             {messages.map((msg) => {
@@ -1344,7 +1344,7 @@ function ChatWindow({ otherUser, messages, onSend, onBack, loading }) {
 
 function HeroSection({ onBrowse, onLogin, isLoggedIn }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-teal-50 py-20 md:py-32">
+    <section className="relative overflow-hidden bg-gradient-to-br from-violet-50 via-white to-purple-50 py-20 md:py-32">
       <div className="container mx-auto px-4 relative">
         <div className="max-w-3xl mx-auto text-center">
           <Badge className="mb-6 px-4 py-2 text-sm bg-gradient-to-r from-teal-500 to-teal-600 text-white border-0">🇮🇳 India's First P2P Swap Platform</Badge>
@@ -1366,7 +1366,7 @@ function HeroSection({ onBrowse, onLogin, isLoggedIn }) {
           
           <div className="flex flex-wrap items-center justify-center gap-8 mt-12 text-muted-foreground">
             <div className="flex items-center gap-2"><Shield className="h-5 w-5 text-teal-500" /><span>Verified Users</span></div>
-            <div className="flex items-center gap-2"><MapPin className="h-5 w-5 text-orange-500" /><span>Pan India</span></div>
+            <div className="flex items-center gap-2"><MapPin className="h-5 w-5 text-violet-500" /><span>Pan India</span></div>
             <div className="flex items-center gap-2"><RefreshCw className="h-5 w-5 text-teal-500" /><span>10K+ Swaps</span></div>
           </div>
         </div>
@@ -1382,7 +1382,7 @@ function CategorySection({ onCategoryClick }) {
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Browse by Category</h2>
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
           {categories.map(cat => (
-            <button key={cat.id} onClick={() => onCategoryClick(cat.id)} className="flex flex-col items-center p-4 rounded-xl hover:bg-gradient-to-br hover:from-orange-50 hover:to-teal-50 transition-all border hover:border-violet-200 hover:shadow-md">
+            <button key={cat.id} onClick={() => onCategoryClick(cat.id)} className="flex flex-col items-center p-4 rounded-xl hover:bg-gradient-to-br hover:from-violet-50 hover:to-purple-50 transition-all border hover:border-violet-200 hover:shadow-md">
               <span className="text-3xl mb-2">{cat.icon}</span>
               <span className="text-sm font-medium text-center">{cat.name}</span>
             </button>
@@ -1902,7 +1902,7 @@ export default function SwapKaroApp() {
                     <button key={chat._id} className="w-full flex items-center gap-3 p-4 rounded-lg hover:bg-gray-50 transition-colors text-left border" onClick={() => handleSelectChat(chat.otherUser)}>
                       <Avatar>
                         <AvatarImage src={chat.otherUser?.profileImage} />
-                        <AvatarFallback className="bg-orange-100 text-orange-600">{chat.otherUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
+                        <AvatarFallback className="bg-orange-100 text-violet-600">{chat.otherUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
                       </Avatar>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
@@ -1911,7 +1911,7 @@ export default function SwapKaroApp() {
                         </div>
                         <p className="text-sm text-muted-foreground truncate">{chat.lastMessage?.content}</p>
                       </div>
-                      {chat.unreadCount > 0 && <Badge className="bg-orange-500">{chat.unreadCount}</Badge>}
+                      {chat.unreadCount > 0 && <Badge className="bg-violet-500">{chat.unreadCount}</Badge>}
                     </button>
                   ))}
                 </div>
@@ -1956,10 +1956,10 @@ export default function SwapKaroApp() {
               {notifications.length > 0 ? (
                 <div className="space-y-3">
                   {notifications.map((notif) => (
-                    <Card key={notif.id} className={`p-4 ${!notif.read ? 'bg-orange-50 border-violet-200' : ''}`}>
+                    <Card key={notif.id} className={`p-4 ${!notif.read ? 'bg-violet-50 border-violet-200' : ''}`}>
                       <div className="flex items-start gap-3">
                         <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center">
-                          {notif.type === 'swap_request' ? <RefreshCw className="h-5 w-5 text-orange-600" /> :
+                          {notif.type === 'swap_request' ? <RefreshCw className="h-5 w-5 text-violet-600" /> :
                            notif.type === 'view_milestone' ? <Eye className="h-5 w-5 text-teal-600" /> :
                            notif.type === 'new_badge' ? <Award className="h-5 w-5 text-yellow-600" /> :
                            <Bell className="h-5 w-5 text-gray-600" />}
@@ -2042,7 +2042,7 @@ export default function SwapKaroApp() {
                 <div className="flex flex-col md:flex-row items-center gap-6 mb-6">
                   <Avatar className="w-24 h-24 border-4 border-violet-200">
                     <AvatarImage src={currentUser?.profileImage} />
-                    <AvatarFallback className="bg-orange-100 text-orange-600 text-3xl">{currentUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
+                    <AvatarFallback className="bg-orange-100 text-violet-600 text-3xl">{currentUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
                   </Avatar>
                   <div className="text-center md:text-left">
                     <h2 className="text-2xl font-bold">{currentUser?.name}</h2>
