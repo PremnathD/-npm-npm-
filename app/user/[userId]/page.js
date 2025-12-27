@@ -124,7 +124,7 @@ function StarRating({ rating, size = 'md', interactive = false, onChange }) {
 // Stats Card Component
 function StatsCard({ icon: Icon, label, value, color }) {
   const colorClasses = {
-    orange: 'bg-orange-100 text-orange-600',
+    orange: 'bg-orange-100 text-violet-600',
     teal: 'bg-teal-100 text-teal-600',
     purple: 'bg-purple-100 text-purple-600',
     blue: 'bg-blue-100 text-blue-600',
@@ -447,7 +447,7 @@ function ReviewModal({ isOpen, onClose, userId, userName, onSuccess }) {
         <DialogFooter className="mt-4">
           <Button variant="outline" onClick={onClose}>Cancel</Button>
           <Button 
-            className="bg-gradient-to-r from-orange-500 to-orange-600 text-white"
+            className="bg-gradient-to-r from-violet-600 to-purple-600 text-white"
             onClick={handleSubmit}
             disabled={loading}
           >
@@ -560,15 +560,15 @@ export default function UserProfilePage() {
   
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-orange-50 via-white to-teal-50">
+      <div className="min-h-screen bg-gradient-to-b from-violet-50 via-white to-purple-50">
         <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b">
           <div className="container mx-auto px-4 py-4">
             <div className="flex items-center justify-between">
               <Link href="/" className="flex items-center gap-2">
-                <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center">
+                <div className="w-10 h-10 bg-gradient-to-br from-violet-600 to-purple-600 rounded-xl flex items-center justify-center">
                   <ArrowLeftRight className="h-6 w-6 text-white" />
                 </div>
-                <span className="text-xl font-bold bg-gradient-to-r from-orange-500 to-purple-600 bg-clip-text text-transparent">
+                <span className="text-xl font-bold bg-gradient-to-r from-violet-600 to-purple-500 bg-clip-text text-transparent">
                   SwapKaro
                 </span>
               </Link>
@@ -584,7 +584,7 @@ export default function UserProfilePage() {
   
   if (!user) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-orange-50 via-white to-teal-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-b from-violet-50 via-white to-purple-50 flex items-center justify-center">
         <Card className="max-w-md mx-auto text-center p-8">
           <User className="h-16 w-16 mx-auto text-muted-foreground/50 mb-4" />
           <h2 className="text-xl font-bold mb-2">User Not Found</h2>
@@ -598,16 +598,16 @@ export default function UserProfilePage() {
   }
   
   return (
-    <div className="min-h-screen bg-gradient-to-b from-orange-50 via-white to-teal-50">
+    <div className="min-h-screen bg-gradient-to-b from-violet-50 via-white to-purple-50">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-violet-600 to-purple-600 rounded-xl flex items-center justify-center">
                 <ArrowLeftRight className="h-6 w-6 text-white" />
               </div>
-              <span className="text-xl font-bold bg-gradient-to-r from-orange-500 to-purple-600 bg-clip-text text-transparent">
+              <span className="text-xl font-bold bg-gradient-to-r from-violet-600 to-purple-500 bg-clip-text text-transparent">
                 SwapKaro
               </span>
             </Link>
@@ -624,12 +624,12 @@ export default function UserProfilePage() {
       <main className="container mx-auto px-4 py-8 max-w-4xl">
         {/* Profile Header */}
         <Card className="overflow-hidden mb-6">
-          <div className="h-24 bg-gradient-to-r from-orange-500 to-teal-500"></div>
+          <div className="h-24 bg-gradient-to-r from-violet-600 to-purple-600"></div>
           <CardContent className="pt-0 pb-6 px-6">
             <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4 -mt-12">
               <Avatar className="h-24 w-24 border-4 border-white shadow-lg">
                 <AvatarImage src={user.profileImage} />
-                <AvatarFallback className="text-3xl bg-gradient-to-br from-orange-100 to-teal-100 text-primary font-bold">
+                <AvatarFallback className="text-3xl bg-gradient-to-br from-violet-100 to-purple-100 text-primary font-bold">
                   {user.name?.charAt(0)?.toUpperCase() || 'U'}
                 </AvatarFallback>
               </Avatar>
@@ -643,7 +643,7 @@ export default function UserProfilePage() {
                     {user.city || 'Unknown'}, {user.state || 'India'}
                   </span>
                   <span className="flex items-center gap-1">
-                    <Calendar className="h-4 w-4 text-orange-500" />
+                    <Calendar className="h-4 w-4 text-violet-500" />
                     Member since: {formatMemberSince(user.createdAt)}
                   </span>
                 </div>
@@ -724,7 +724,7 @@ export default function UserProfilePage() {
                   <div>
                     <Label className="text-muted-foreground text-sm">Member Since</Label>
                     <p className="mt-1 flex items-center gap-2">
-                      <Calendar className="h-4 w-4 text-orange-500" />
+                      <Calendar className="h-4 w-4 text-violet-500" />
                       {formatMemberSince(user.createdAt)}
                     </p>
                   </div>
@@ -780,10 +780,10 @@ export default function UserProfilePage() {
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
                   <span className="flex items-center gap-2 text-lg">
-                    <RefreshCw className="h-5 w-5 text-orange-500" />
+                    <RefreshCw className="h-5 w-5 text-violet-500" />
                     Recent Swaps
                   </span>
-                  <Badge variant="outline" className="text-orange-600 border-orange-200">
+                  <Badge variant="outline" className="text-violet-600 border-violet-200">
                     {stats.swaps} Completed
                   </Badge>
                 </CardTitle>
@@ -825,7 +825,7 @@ export default function UserProfilePage() {
                     {canReview && !isOwnProfile && (
                       <Button 
                         size="sm"
-                        className="bg-gradient-to-r from-orange-500 to-orange-600 text-white"
+                        className="bg-gradient-to-r from-violet-600 to-purple-600 text-white"
                         onClick={() => setReviewModalOpen(true)}
                       >
                         <Star className="h-4 w-4 mr-1" />
@@ -853,7 +853,7 @@ export default function UserProfilePage() {
                     </p>
                     {canReview && !isOwnProfile && (
                       <Button 
-                        className="mt-4 bg-gradient-to-r from-orange-500 to-orange-600 text-white"
+                        className="mt-4 bg-gradient-to-r from-violet-600 to-purple-600 text-white"
                         onClick={() => setReviewModalOpen(true)}
                       >
                         <Star className="h-4 w-4 mr-2" />
