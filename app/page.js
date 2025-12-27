@@ -343,7 +343,7 @@ function ImageGallery({ images, category }) {
               key={index}
               onClick={() => setCurrentIndex(index)}
               className={`flex-shrink-0 w-16 h-16 rounded-md overflow-hidden border-2 transition-colors ${
-                currentIndex === index ? 'border-orange-500' : 'border-transparent hover:border-violet-300'
+                currentIndex === index ? 'border-violet-500' : 'border-transparent hover:border-violet-300'
               }`}
             >
               <img src={img} alt={`Thumbnail ${index + 1}`} className="w-full h-full object-cover" />
@@ -666,7 +666,7 @@ function Navbar({ currentUser, onLogin, onLogout, onNavigate, unreadCount, unrea
                 </Button>
                 <Avatar className="cursor-pointer border-2 border-violet-200" onClick={() => onNavigate('profile')}>
                   <AvatarImage src={currentUser.profileImage} />
-                  <AvatarFallback className="bg-orange-100 text-violet-600 font-semibold">
+                  <AvatarFallback className="bg-violet-100 text-violet-600 font-semibold">
                     {currentUser.name?.charAt(0)?.toUpperCase() || 'U'}
                   </AvatarFallback>
                 </Avatar>
@@ -1288,7 +1288,7 @@ function ChatWindow({ otherUser, messages, onSend, onBack, loading }) {
         <Button variant="ghost" size="icon" onClick={onBack}><ChevronLeft className="h-5 w-5" /></Button>
         <Avatar>
           <AvatarImage src={otherUser?.profileImage} />
-          <AvatarFallback className="bg-orange-100 text-violet-600">{otherUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
+          <AvatarFallback className="bg-violet-100 text-violet-600">{otherUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
         </Avatar>
         <div>
           <p className="font-medium">{otherUser?.name}</p>
@@ -1902,7 +1902,7 @@ export default function SwapKaroApp() {
                     <button key={chat._id} className="w-full flex items-center gap-3 p-4 rounded-lg hover:bg-gray-50 transition-colors text-left border" onClick={() => handleSelectChat(chat.otherUser)}>
                       <Avatar>
                         <AvatarImage src={chat.otherUser?.profileImage} />
-                        <AvatarFallback className="bg-orange-100 text-violet-600">{chat.otherUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
+                        <AvatarFallback className="bg-violet-100 text-violet-600">{chat.otherUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
                       </Avatar>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
@@ -2042,7 +2042,7 @@ export default function SwapKaroApp() {
                 <div className="flex flex-col md:flex-row items-center gap-6 mb-6">
                   <Avatar className="w-24 h-24 border-4 border-violet-200">
                     <AvatarImage src={currentUser?.profileImage} />
-                    <AvatarFallback className="bg-orange-100 text-violet-600 text-3xl">{currentUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
+                    <AvatarFallback className="bg-violet-100 text-violet-600 text-3xl">{currentUser?.name?.charAt(0)?.toUpperCase()}</AvatarFallback>
                   </Avatar>
                   <div className="text-center md:text-left">
                     <h2 className="text-2xl font-bold">{currentUser?.name}</h2>
