@@ -124,7 +124,7 @@ function StarRating({ rating, size = 'md', interactive = false, onChange }) {
 // Stats Card Component
 function StatsCard({ icon: Icon, label, value, color }) {
   const colorClasses = {
-    orange: 'bg-orange-100 text-violet-600',
+    violet: 'bg-violet-100 text-violet-600',
     teal: 'bg-teal-100 text-teal-600',
     purple: 'bg-purple-100 text-purple-600',
     blue: 'bg-blue-100 text-blue-600',
