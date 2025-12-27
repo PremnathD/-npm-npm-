@@ -1326,36 +1326,37 @@ function Footer() {
               <span className="text-xl font-bold">SwapKaro</span>
             </div>
             <p className="text-muted">
-              India's trusted peer-to-peer swap marketplace. Exchange what you have for what you need.
+              India&apos;s trusted peer-to-peer swap marketplace. Exchange what you have for what you need.
             </p>
           </div>
           
           <div>
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-muted">
-              <li><a href="#" className="hover:text-background transition-colors">How it Works</a></li>
+              <li><a href="/legal" className="hover:text-background transition-colors">How it Works</a></li>
               <li><a href="#" className="hover:text-background transition-colors">Browse Items</a></li>
               <li><a href="#" className="hover:text-background transition-colors">Post an Item</a></li>
-              <li><a href="#" className="hover:text-background transition-colors">Safety Tips</a></li>
+              <li><a href="/legal" className="hover:text-background transition-colors">Safety Tips</a></li>
             </ul>
           </div>
           
           <div>
             <h4 className="font-semibold mb-4">Legal</h4>
             <ul className="space-y-2 text-muted">
-              <li><a href="#" className="hover:text-background transition-colors">Terms of Service</a></li>
-              <li><a href="#" className="hover:text-background transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-background transition-colors">Disclaimer</a></li>
-              <li><a href="#" className="hover:text-background transition-colors">Contact Us</a></li>
+              <li><a href="/legal" className="hover:text-background transition-colors">Terms of Service</a></li>
+              <li><a href="/legal" className="hover:text-background transition-colors">Privacy Policy</a></li>
+              <li><a href="/legal" className="hover:text-background transition-colors">Disclaimer</a></li>
+              <li><a href="/legal" className="hover:text-background transition-colors">Community Guidelines</a></li>
             </ul>
           </div>
           
           <div>
             <h4 className="font-semibold mb-4">Support</h4>
             <ul className="space-y-2 text-muted">
-              <li><a href="#" className="hover:text-background transition-colors">Help Center</a></li>
-              <li><a href="#" className="hover:text-background transition-colors">Report an Issue</a></li>
-              <li><a href="#" className="hover:text-background transition-colors">Feedback</a></li>
+              <li><a href="/legal" className="hover:text-background transition-colors">FAQ</a></li>
+              <li><a href="/legal" className="hover:text-background transition-colors">Grievance Redressal</a></li>
+              <li><a href="/legal" className="hover:text-background transition-colors">Trust & Safety</a></li>
+              <li><a href="/legal" className="hover:text-background transition-colors">Cookie Policy</a></li>
             </ul>
           </div>
         </div>
