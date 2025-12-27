@@ -461,9 +461,9 @@ function ReviewModal({ isOpen, onClose, userId, userName, onSuccess }) {
 }
 
 // Main User Profile Page
-export default function UserProfilePage({ params }) {
-  const resolvedParams = use(params);
-  const userId = resolvedParams.userId;
+export default function UserProfilePage() {
+  const params = useParams();
+  const userId = params.userId;
   
   const [user, setUser] = useState(null);
   const [items, setItems] = useState([]);
