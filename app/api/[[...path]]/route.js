@@ -102,6 +102,64 @@ export async function GET(request, { params }) {
       return jsonResponse({ ...user, items: userItems, itemCount: userItems.length });
     }
 
+    // Get user's public swaps (for profile page)
+    if (pathString.startsWith('users/') && path[2] === 'swaps' && path.length === 3) {
+      const userId = path[1];
+      const swaps = await getCollection('swaps');
+      const userSwaps = await swaps.find({
+        $or: [{ requesterId: userId }, { ownerId: userId }],
+        status: 'completed'
+      }).sort({ updatedAt: -1 }).limit(20).toArray();
+      
+      // Populate items
+      const items = await getCollection('items');
+      const enrichedSwaps = await Promise.all(userSwaps.map(async (swap) => {
+        const requesterItem = await items.findOne({ id: swap.requesterItemId });
+        const ownerItem = await items.findOne({ id: swap.ownerItemId });
+        return { ...swap, requesterItem, ownerItem };
+      }));
+      
+      return jsonResponse({ swaps: enrichedSwaps });
+    }
+
+    // Get user's reviews (for profile page)
+    if (pathString.startsWith('users/') && path[2] === 'reviews' && path.length === 3) {
+      const userId = path[1];
+      const reviews = await getCollection('reviews');
+      const userReviews = await reviews.find({ revieweeId: userId }).sort({ createdAt: -1 }).toArray();
+      
+      // Get reviewer details
+      const users = await getCollection('users');
+      const enrichedReviews = await Promise.all(userReviews.map(async (review) => {
+        const reviewer = await users.findOne({ id: review visitorId }, { projection: { password: 0, email: 0, phone: 0 } });
+        return { ...review, reviewer };
+      }));
+      
+      // Check if current user can leave a review
+      let canReview = false;
+      const auth = await authenticateRequest(request);
+      if (auth && auth.userId !== userId) {
+        const swaps = await getCollection('swaps');
+        const completedSwap = await swaps.findOne({
+          $or: [
+            { requesterId: auth.userId, ownerId: userId, status: 'completed' },
+            { requesterId: userId, ownerId: auth.userId, status: 'completed' }
+          ]
+        });
+        
+        if (completedSwap) {
+          // Check if user already reviewed
+          const existingReview = await reviews.findOne({
+            reviewerId: auth.userId,
+            revieweeId: userId
+          });
+          canReview = !existingReview;
+        }
+      }
+      
+      return jsonResponse({ reviews: enrichedReviews, canReview });
+    }
+
     // Get current user's profile
     if (pathString === 'me') {
       const auth = await authenticateRequest(request);
