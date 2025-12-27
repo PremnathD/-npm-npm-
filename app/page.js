@@ -1333,10 +1333,10 @@ function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-muted">
-              <li><a href="/legal" className="hover:text-background transition-colors">How it Works</a></li>
-              <li><a href="#" className="hover:text-background transition-colors">Browse Items</a></li>
-              <li><a href="#" className="hover:text-background transition-colors">Post an Item</a></li>
-              <li><a href="/legal" className="hover:text-background transition-colors">Safety Tips</a></li>
+              <li><a href="/how-it-works" className="hover:text-background transition-colors">How it Works</a></li>
+              <li><a href="/" className="hover:text-background transition-colors">Browse Items</a></li>
+              <li><a href="/" className="hover:text-background transition-colors">Post an Item</a></li>
+              <li><a href="/safety" className="hover:text-background transition-colors">Safety Tips</a></li>
             </ul>
           </div>
           
@@ -1355,7 +1355,7 @@ function Footer() {
             <ul className="space-y-2 text-muted">
               <li><a href="/legal" className="hover:text-background transition-colors">FAQ</a></li>
               <li><a href="/legal" className="hover:text-background transition-colors">Grievance Redressal</a></li>
-              <li><a href="/legal" className="hover:text-background transition-colors">Trust & Safety</a></li>
+              <li><a href="/safety" className="hover:text-background transition-colors">Trust & Safety</a></li>
               <li><a href="/legal" className="hover:text-background transition-colors">Cookie Policy</a></li>
             </ul>
           </div>
